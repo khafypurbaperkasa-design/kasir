@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
@@ -306,4 +305,741 @@
     </div>
 
     <!-- Modal Panduan Instalasi Aplikasi Android & iOS (Interactive Visual Guide) -->
-    <div id="i
+    <div id="install-guide-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-zinc-900 border border-zinc-700/90 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl my-auto">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-base sm:text-lg font-bold text-white leading-tight">Install Ruang Tamu POS</h4>
+                        <p class="text-xs text-zinc-400">Pasang di Layar Utama HP (Full Screen)</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tab Pemilih Platform (Android / iOS) -->
+            <div class="grid grid-cols-2 gap-2 p-1 bg-zinc-950 rounded-xl border border-zinc-800 mb-4">
+                <button type="button" id="tab-guide-android" onclick="switchInstallGuideTab('android')" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all bg-amber-600 text-white">
+                    <i data-lucide="bot" class="w-4 h-4"></i> Android (Chrome)
+                </button>
+                <button type="button" id="tab-guide-ios" onclick="switchInstallGuideTab('ios')" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all text-zinc-400 hover:text-white">
+                    <i data-lucide="apple" class="w-4 h-4"></i> iPhone / iOS (Safari)
+                </button>
+            </div>
+
+            <!-- Konten Panduan Android -->
+            <div id="guide-content-android" class="space-y-3 text-xs sm:text-sm text-zinc-300">
+                <div id="android-direct-install-box" class="hidden bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3.5 mb-2">
+                    <p class="text-xs text-emerald-300 mb-2 font-medium">Perangkat Android Anda mendukung instalasi instan 1-klik:</p>
+                    <button type="button" onclick="triggerNativeInstall()" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i> Pasang Aplikasi Sekarang
+                    </button>
+                </div>
+
+                <div class="bg-zinc-950/80 border border-zinc-800 rounded-xl p-3.5 space-y-2.5">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                        <p>Buka link aplikasi ini menggunakan browser <strong>Google Chrome</strong> di HP Android Anda.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                        <p>Ketuk ikon menu <strong>Titik Tiga (⋮)</strong> di pojok kanan atas browser Chrome.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                        <p>Pilih menu <strong>"Install aplikasi"</strong> atau <strong>"Tambahkan ke layar utama"</strong>, lalu tekan <strong>Install</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Konten Panduan iOS Safari -->
+            <div id="guide-content-ios" class="hidden space-y-3 text-xs sm:text-sm text-zinc-300">
+                <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-300">
+                    <strong>Penting:</strong> Di iPhone/iPad, instalasi aplikasi web wajib dibuka melalui browser <strong>Safari</strong>.
+                </div>
+
+                <div class="bg-zinc-950/80 border border-zinc-800 rounded-xl p-3.5 space-y-2.5">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                        <p>Buka link aplikasi ini di browser <strong>Safari</strong> pada iPhone / iPad Anda.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                        <p>Ketuk tombol <strong>Share</strong> <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-zinc-800 text-sky-400 font-semibold text-[11px]">Kotak Panah Atas ↑</span> di bagian tengah bawah layar.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                        <p>Geser ke bawah dan pilih <strong>"Add to Home Screen"</strong> <em>(Tambah ke Layar Utama)</em>, lalu ketuk <strong>Add</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeInstallModal()" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-zinc-800 hover:bg-zinc-700 text-white transition">Mengerti, Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Safe Area Insets untuk layar berponi (Notch / Dynamic Island) & Gesture Bar iOS/Android */
+        .safe-top {
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        /* Mencegah efek highlight tap abu-abu bawaan mobile WebView/PWA */
+        button, a, select, input {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Custom Scrollbar yang rapi */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
+        }
+    </style>
+
+    <script>
+        // --- KONFIGURASI & STATE APLIKASI ---
+        const STORAGE_KEY = 'ruangtamupos_transactions_v1';
+        let transactions = [];
+        let currentType = 'income';
+        let pendingDeleteAction = null;
+        let deferredPrompt = null;
+
+        // Daftar layanan 1-klik otomatis untuk Pemasukan
+        const INCOME_SERVICES = [
+            { label: 'Potong rambut dewasa', amount: 20000, icon: 'scissors' },
+            { label: 'Potong rambut anak', amount: 15000, icon: 'smile' },
+            { label: 'Cuci motor', amount: 15000, icon: 'droplets' },
+            { label: 'Cuci motor extra', amount: 20000, icon: 'sparkles' }
+        ];
+
+        // --- INISIALISASI ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            setupPWA();
+            displayCurrentDate();
+            loadTransactions();
+            renderOneClickServices();
+            setTransactionType('income');
+            setupAmountFormatter();
+            renderTransactions();
+        });
+
+        // Menampilkan tanggal hari ini di header
+        function displayCurrentDate() {
+            const dateEl = document.getElementById('current-date');
+            if (dateEl) {
+                const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+                dateEl.textContent = new Date().toLocaleDateString('id-ID', options);
+            }
+        }
+
+        // Generator Ikon PNG Resolusi Tinggi via HTML5 Canvas (Untuk Android Manifest & iOS Apple Touch Icon)
+        function generateAppIconPNG(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Background gelap mewah (#09090b)
+            ctx.fillStyle = '#09090b';
+            ctx.fillRect(0, 0, size, size);
+
+            // Lingkaran aksen emas di tengah
+            const center = size / 2;
+            const radius = size * 0.38;
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, '#f59e0b');
+            grad.addColorStop(1, '#b45309');
+
+            ctx.beginPath();
+            ctx.arc(center, center, radius, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            // Border tipis emas terang
+            ctx.lineWidth = size * 0.025;
+            ctx.strokeStyle = '#fde68a';
+            ctx.stroke();
+
+            // Gambar Gunting Barbershop Putih Crisp di tengah
+            ctx.save();
+            ctx.translate(center, center);
+            const scale = size / 512;
+            ctx.scale(scale, scale);
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 28;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Pegangan gunting kiri atas & kiri bawah
+            ctx.beginPath();
+            ctx.arc(-55, -55, 34, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(-55, 55, 34, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Bilah pisau gunting menyilang
+            ctx.beginPath();
+            ctx.moveTo(-28, -32);
+            ctx.lineTo(85, 65);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(-28, 32);
+            ctx.lineTo(85, -65);
+            ctx.stroke();
+
+            ctx.restore();
+
+            return canvas.toDataURL('image/png');
+        }
+
+        // Konfigurasi PWA lengkap untuk Android Chrome & iOS Safari
+        function setupPWA() {
+            try {
+                const icon192 = generateAppIconPNG(192);
+                const icon512 = generateAppIconPNG(512);
+
+                // Pasang Apple Touch Icon (iOS Home Screen) & Favicon
+                const appleIconEl = document.getElementById('apple-touch-icon');
+                const faviconEl = document.getElementById('favicon-icon');
+                if (appleIconEl) appleIconEl.setAttribute('href', icon512);
+                if (faviconEl) faviconEl.setAttribute('href', icon192);
+
+                // Buat Web App Manifest standar PWA Android & iOS
+                const manifest = {
+                    name: "Ruang Tamu POS",
+                    short_name: "Ruang Tamu POS",
+                    description: "Aplikasi Kasir Barbershop & Cuci Motor",
+                    start_url: window.location.href,
+                    scope: "./",
+                    display: "standalone",
+                    orientation: "portrait-primary",
+                    background_color: "#09090b",
+                    theme_color: "#09090b",
+                    icons: [
+                        {
+                            src: icon192,
+                            sizes: "192x192",
+                            type: "image/png",
+                            purpose: "any maskable"
+                        },
+                        {
+                            src: icon512,
+                            sizes: "512x512",
+                            type: "image/png",
+                            purpose: "any maskable"
+                        }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestEl = document.getElementById('pwa-manifest');
+                if (manifestEl) {
+                    manifestEl.setAttribute('href', URL.createObjectURL(manifestBlob));
+                }
+
+                // Daftarkan Service Worker agar Android Chrome mengizinkan instalasi native
+                if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                    const swCode = `
+                        const CACHE_NAME = 'ruang-tamu-pos-v1';
+                        self.addEventListener('install', (event) => {
+                            self.skipWaiting();
+                        });
+                        self.addEventListener('activate', (event) => {
+                            event.waitUntil(clients.claim());
+                        });
+                        self.addEventListener('fetch', (event) => {
+                            event.respondWith(
+                                fetch(event.request).catch(() => caches.match(event.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                }
+            } catch (err) {
+                console.warn('PWA setup fallback:', err);
+            }
+
+            // Sembunyikan tombol "Install Aplikasi" jika sudah dibuka sebagai aplikasi terinstall (Standalone)
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                const installBtn = document.getElementById('btn-install-app');
+                if (installBtn) installBtn.classList.add('hidden');
+            }
+
+            // Tangkap event native install prompt di Android Chrome / Edge / Desktop
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                const directBox = document.getElementById('android-direct-install-box');
+                if (directBox) directBox.classList.remove('hidden');
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredPrompt = null;
+                closeInstallModal();
+                const installBtn = document.getElementById('btn-install-app');
+                if (installBtn) installBtn.classList.add('hidden');
+                showToast('Ruang Tamu POS berhasil terpasang di perangkat!');
+            });
+        }
+
+        // Menangani klik tombol "Install Aplikasi" di Header
+        function handleInstallClick() {
+            // Jika browser Android Chrome mendukung prompt instan, langsung munculkan popup native
+            if (deferredPrompt) {
+                triggerNativeInstall();
+                return;
+            }
+
+            // Deteksi otomatis apakah pengguna memakai iOS (iPhone/iPad) atau Android
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            switchInstallGuideTab(isIOS ? 'ios' : 'android');
+            
+            const modal = document.getElementById('install-guide-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        async function triggerNativeInstall() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                deferredPrompt = null;
+                closeInstallModal();
+            }
+        }
+
+        function switchInstallGuideTab(platform) {
+            const tabAndroid = document.getElementById('tab-guide-android');
+            const tabIOS = document.getElementById('tab-guide-ios');
+            const contentAndroid = document.getElementById('guide-content-android');
+            const contentIOS = document.getElementById('guide-content-ios');
+
+            if (platform === 'ios') {
+                tabIOS.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all bg-amber-600 text-white';
+                tabAndroid.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all text-zinc-400 hover:text-white';
+                contentIOS.classList.remove('hidden');
+                contentAndroid.classList.add('hidden');
+            } else {
+                tabAndroid.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all bg-amber-600 text-white';
+                tabIOS.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all text-zinc-400 hover:text-white';
+                contentAndroid.classList.remove('hidden');
+                contentIOS.classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('install-guide-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Memuat data dari LocalStorage
+        function loadTransactions() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                transactions = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                console.error('Gagal memuat data:', e);
+                transactions = [];
+            }
+        }
+
+        // Menyimpan data ke LocalStorage
+        function saveTransactions() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+            } catch (e) {
+                showToast('Gagal menyimpan ke memori browser', 'error');
+            }
+        }
+
+        // Format angka ke Rupiah
+        function formatRupiah(number) {
+            return 'Rp ' + Number(number).toLocaleString('id-ID');
+        }
+
+        // Otomatis menambahkan titik pemisah ribuan saat mengetik nominal
+        function setupAmountFormatter() {
+            const amountIds = ['tx-amount', 'haircolor-amount'];
+            amountIds.forEach(id => {
+                const inputEl = document.getElementById(id);
+                if (!inputEl) return;
+                inputEl.addEventListener('input', function() {
+                    let value = this.value.replace(/[^0-9]/g, '');
+                    if (value) {
+                        this.value = parseInt(value, 10).toLocaleString('id-ID');
+                    } else {
+                        this.value = '';
+                    }
+                });
+            });
+        }
+
+        // Mengubah mode Pemasukan (1-Klik & Cat Rambut Manual) / Pengeluaran (Manual)
+        function setTransactionType(type) {
+            currentType = type;
+            document.getElementById('tx-type').value = type;
+
+            const btnIncome = document.getElementById('btn-type-income');
+            const btnExpense = document.getElementById('btn-type-expense');
+            const incomeSection = document.getElementById('income-oneclick-section');
+            const expenseSection = document.getElementById('expense-manual-section');
+
+            if (type === 'income') {
+                btnIncome.className = 'py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all bg-emerald-600 text-white shadow-md';
+                btnExpense.className = 'py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all text-zinc-400 hover:text-white';
+                
+                incomeSection.classList.remove('hidden');
+                expenseSection.classList.add('hidden');
+            } else {
+                btnExpense.className = 'py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all bg-rose-600 text-white shadow-md';
+                btnIncome.className = 'py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all text-zinc-400 hover:text-white';
+
+                incomeSection.classList.add('hidden');
+                expenseSection.classList.remove('hidden');
+                setTimeout(() => document.getElementById('tx-amount').focus(), 50);
+            }
+
+            lucide.createIcons();
+        }
+
+        // Render tombol layanan 1-klik untuk pemasukan
+        function renderOneClickServices() {
+            const container = document.getElementById('quick-presets');
+            container.innerHTML = INCOME_SERVICES.map(item => `
+                <button type="button" onclick="recordOneClickIncome('${item.label}', ${item.amount})" 
+                    class="group text-left bg-zinc-950 hover:bg-emerald-950/50 border border-zinc-800 hover:border-emerald-500/60 p-3.5 rounded-xl transition-all active:scale-95 flex flex-col justify-between gap-2 shadow-sm cursor-pointer">
+                    <div class="flex items-center justify-between w-full">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-zinc-500 group-hover:text-emerald-400 flex items-center gap-0.5">
+                            + Catat
+                        </span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-zinc-200 group-hover:text-white leading-snug">${item.label}</p>
+                        <p class="text-base font-bold text-emerald-400 mt-0.5">${formatRupiah(item.amount)}</p>
+                    </div>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Fungsi 1-klik langsung mencatat pemasukan & menyinkronkan saldo
+        function recordOneClickIncome(label, amount) {
+            addTransaction('income', amount, label);
+            showToast(`+ ${formatRupiah(amount)} (${label})`);
+        }
+
+        // Fungsi simpan pemasukan khusus Cat Rambut (manual)
+        function submitHairColorIncome() {
+            const rawAmount = document.getElementById('haircolor-amount').value.replace(/[^0-9]/g, '');
+            const amount = parseInt(rawAmount, 10);
+            const extraNote = document.getElementById('haircolor-note').value.trim();
+
+            if (!amount || amount <= 0) {
+                showToast('Masukkan nominal harga Cat Rambut!', 'error');
+                document.getElementById('haircolor-amount').focus();
+                return;
+            }
+
+            const finalNote = extraNote ? `Cat Rambut - ${extraNote}` : 'Cat Rambut';
+            addTransaction('income', amount, finalNote);
+
+            // Reset input Cat Rambut
+            document.getElementById('haircolor-amount').value = '';
+            document.getElementById('haircolor-note').value = '';
+
+            showToast(`+ ${formatRupiah(amount)} (${finalNote})`);
+        }
+
+        // Fungsi terpusat untuk menyimpan & menyinkronkan data pemasukan/pengeluaran
+        function addTransaction(type, amount, note) {
+            const newTx = {
+                id: Date.now().toString() + Math.random().toString(36).substring(2, 5),
+                type: type,
+                amount: amount,
+                note: note,
+                timestamp: new Date().toISOString()
+            };
+
+            transactions.unshift(newTx); // Masukkan ke urutan paling atas
+            saveTransactions();          // Simpan permanen ke LocalStorage
+            renderTransactions();        // Sinkronisasi langsung kartu saldo & daftar riwayat
+        }
+
+        // Menangani Submit Form Khusus Pengeluaran Manual
+        document.getElementById('transaction-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (currentType !== 'expense') return;
+
+            const rawAmount = document.getElementById('tx-amount').value.replace(/[^0-9]/g, '');
+            const amount = parseInt(rawAmount, 10);
+            const note = document.getElementById('tx-note').value.trim();
+
+            if (!amount || amount <= 0) {
+                showToast('Masukkan nominal pengeluaran yang valid!', 'error');
+                return;
+            }
+            if (!note) {
+                showToast('Keterangan pengeluaran tidak boleh kosong!', 'error');
+                return;
+            }
+
+            addTransaction('expense', amount, note);
+
+            // Reset Form Pengeluaran
+            document.getElementById('tx-amount').value = '';
+            document.getElementById('tx-note').value = '';
+            
+            showToast(`Pengeluaran ${formatRupiah(amount)} dicatat!`);
+        });
+
+        // Render daftar transaksi & update ringkasan saldo
+        function renderTransactions() {
+            const periodFilter = document.getElementById('filter-period').value;
+            const typeFilter = document.getElementById('filter-type').value;
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+
+            const now = new Date();
+            const todayStr = now.toISOString().split('T')[0];
+            const monthStr = todayStr.substring(0, 7); // YYYY-MM
+
+            // Filter data berdasarkan periode dulu untuk menghitung ringkasan kartu atas
+            const periodFiltered = transactions.filter(tx => {
+                const txDate = tx.timestamp.split('T')[0];
+                if (periodFilter === 'today') return txDate === todayStr;
+                if (periodFilter === 'month') return txDate.startsWith(monthStr);
+                return true;
+            });
+
+            // Hitung total pemasukan & pengeluaran pada periode terpilih
+            let totalIncome = 0;
+            let totalExpense = 0;
+            let countIncome = 0;
+            let countExpense = 0;
+
+            periodFiltered.forEach(tx => {
+                if (tx.type === 'income') {
+                    totalIncome += tx.amount;
+                    countIncome++;
+                } else {
+                    totalExpense += tx.amount;
+                    countExpense++;
+                }
+            });
+
+            const balance = totalIncome - totalExpense;
+
+            // Update UI Kartu Ringkasan
+            document.getElementById('total-balance').textContent = formatRupiah(balance);
+            document.getElementById('total-income').textContent = formatRupiah(totalIncome);
+            document.getElementById('total-expense').textContent = formatRupiah(totalExpense);
+            document.getElementById('count-income').textContent = `${countIncome} transaksi masuk`;
+            document.getElementById('count-expense').textContent = `${countExpense} transaksi keluar`;
+
+            const periodLabels = { today: 'Hari ini', month: 'Bulan ini', all: 'Semua waktu' };
+            document.getElementById('filter-label-balance').textContent = periodLabels[periodFilter];
+
+            // Filter lanjutan berdasarkan jenis & pencarian untuk list riwayat
+            const finalFiltered = periodFiltered.filter(tx => {
+                const matchType = typeFilter === 'all' || tx.type === typeFilter;
+                const matchSearch = tx.note.toLowerCase().includes(searchQuery);
+                return matchType && matchSearch;
+            });
+
+            const listContainer = document.getElementById('transaction-list');
+            document.getElementById('showing-count').textContent = `Menampilkan ${finalFiltered.length} data`;
+
+            if (finalFiltered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-12 px-4 border border-dashed border-zinc-800 rounded-xl">
+                        <div class="w-12 h-12 rounded-full bg-zinc-800/80 text-zinc-500 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="receipt" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm font-medium text-zinc-300">Belum ada catatan transaksi</p>
+                        <p class="text-xs text-zinc-500 mt-1">Catat pemasukan potong rambut atau pengeluaran operasional di samping.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            listContainer.innerHTML = finalFiltered.map(tx => {
+                const isIncome = tx.type === 'income';
+                const dateObj = new Date(tx.timestamp);
+                const timeFormatted = dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                const dateFormatted = dateObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+
+                return `
+                    <div class="group bg-zinc-950/70 hover:bg-zinc-800/60 border border-zinc-800/90 rounded-xl p-3.5 flex items-center justify-between gap-3 transition">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center ${isIncome ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}">
+                                <i data-lucide="${isIncome ? 'arrow-down-left' : 'arrow-up-right'}" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-medium text-white truncate">${escapeHTML(tx.note)}</p>
+                                <div class="flex items-center gap-2 text-xs text-zinc-500 mt-0.5">
+                                    <span>${dateFormatted}, ${timeFormatted}</span>
+                                    <span>•</span>
+                                    <span class="${isIncome ? 'text-emerald-500/80' : 'text-rose-500/80'}">${isIncome ? 'Masuk' : 'Keluar'}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 flex-shrink-0">
+                            <span class="text-sm sm:text-base font-bold ${isIncome ? 'text-emerald-400' : 'text-rose-400'}">
+                                ${isIncome ? '+' : '-'} ${formatRupiah(tx.amount)}
+                            </span>
+                            <button onclick="openDeleteModal('${tx.id}')" class="p-1.5 text-zinc-600 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition" title="Hapus Transaksi">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Keamanan XSS sederhana untuk input teks keterangan
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        // --- MODAL KONFIRMASI (HAPUS SATUAN & RESET SEMUA) ---
+        function openDeleteModal(id) {
+            document.getElementById('modal-title').textContent = 'Hapus Transaksi Ini?';
+            document.getElementById('modal-desc').textContent = 'Catatan transaksi yang dipilih akan dihapus dari riwayat.';
+            pendingDeleteAction = () => {
+                transactions = transactions.filter(t => t.id !== id);
+                saveTransactions();
+                renderTransactions();
+                showToast('Transaksi berhasil dihapus');
+            };
+            showModal();
+        }
+
+        function openResetModal() {
+            if (transactions.length === 0) {
+                showToast('Data sudah kosong', 'error');
+                return;
+            }
+            document.getElementById('modal-title').textContent = 'Reset Semua Data Kas?';
+            document.getElementById('modal-desc').textContent = 'Seluruh riwayat pemasukan dan pengeluaran akan dihapus permanen. Pastikan Anda sudah mengunduh laporan jika diperlukan.';
+            pendingDeleteAction = () => {
+                transactions = [];
+                saveTransactions();
+                renderTransactions();
+                showToast('Semua data kas telah direset');
+            };
+            showModal();
+        }
+
+        function showModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingDeleteAction = null;
+        }
+
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            if (pendingDeleteAction) pendingDeleteAction();
+            closeModal();
+        });
+
+        // --- TOAST NOTIFICATION ---
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            if (type === 'error') {
+                iconEl.className = 'text-rose-400';
+                iconEl.innerHTML = `<i data-lucide="alert-circle" class="w-5 h-5"></i>`;
+            } else {
+                iconEl.className = 'text-emerald-400';
+                iconEl.innerHTML = `<i data-lucide="check-circle" class="w-5 h-5"></i>`;
+            }
+            lucide.createIcons();
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- EXPORT KE CSV (EXCEL) ---
+        function exportCSV() {
+            if (transactions.length === 0) {
+                showToast('Belum ada data untuk diunduh', 'error');
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Tanggal,Jam,Jenis,Keterangan,Nominal (Rp)\n";
+
+            transactions.forEach(tx => {
+                const d = new Date(tx.timestamp);
+                const dateStr = d.toLocaleDateString('id-ID');
+                const timeStr = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                const jenis = tx.type === 'income' ? 'Pemasukan' : 'Pengeluaran';
+                const cleanNote = `"${tx.note.replace(/"/g, '""')}"`;
+                csvContent += `${dateStr},${timeStr},${jenis},${cleanNote},${tx.amount}\n`;
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            const fileName = `Laporan_Kas_RuangTamuPOS_${new Date().toISOString().split('T')[0]}.csv`;
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", fileName);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('Laporan CSV berhasil diunduh!');
+        }
+    </script>
+</body>
+</html>
