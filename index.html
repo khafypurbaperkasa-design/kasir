@@ -1,0 +1,309 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ruang Tamu POS - Kasir Barbershop & Cuci Motor</title>
+    
+    <!-- PWA & Native Mobile Meta Tags (Android & iOS Safari) -->
+    <meta name="theme-color" content="#09090b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ruang Tamu POS">
+    <meta name="application-name" content="Ruang Tamu POS">
+    <meta name="format-detection" content="telephone=no">
+    
+    <!-- Dynamic Manifest & Apple Touch Icon (Diisi otomatis via Canvas PNG HD) -->
+    <link rel="manifest" id="pwa-manifest">
+    <link rel="apple-touch-icon" id="apple-touch-icon">
+    <link rel="icon" type="image/png" id="favicon-icon">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter & Oswald untuk nuansa Barbershop -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        barber: {
+                            gold: '#D97706',
+                            goldLight: '#F59E0B',
+                            dark: '#09090b',
+                            card: '#18181b',
+                            border: '#27272a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-zinc-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-white safe-bottom">
+
+    <!-- Header / Navbar dengan dukungan Safe-Area Notch iOS/Android -->
+    <header class="bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/90 sticky top-0 z-30 safe-top">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <!-- Barber Pole Accent Icon -->
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-500/20 flex-shrink-0">
+                    <i data-lucide="scissors" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-display text-xl sm:text-2xl tracking-wide uppercase text-white leading-none">Ruang Tamu <span class="text-amber-500">POS</span></h1>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 mt-1">Barbershop & Cuci Motor • Kas Harian</p>
+                </div>
+            </div>
+            
+            <!-- Tanggal, Tombol Install Aplikasi & Export -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <div class="hidden md:block text-right mr-1">
+                    <p id="current-date" class="text-xs font-medium text-zinc-300"></p>
+                    <p class="text-[11px] text-emerald-400 flex items-center justify-end gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Tersimpan Otomatis
+                    </p>
+                </div>
+
+                <!-- Tombol Install Aplikasi (Selalu tersedia kecuali sudah dibuka dari mode Standalone App) -->
+                <button id="btn-install-app" onclick="handleInstallClick()" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-zinc-950 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-lg shadow-amber-500/20 transition active:scale-95" title="Install ke Layar Utama HP">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                    <span>Install Aplikasi</span>
+                </button>
+
+                <button onclick="exportCSV()" class="flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition active:scale-95" title="Unduh Laporan Excel/CSV">
+                    <i data-lucide="download" class="w-4 h-4 text-amber-500"></i>
+                    <span class="hidden sm:inline">Unduh Laporan</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
+
+        <!-- Ringkasan Saldo (3 Kartu Utama) -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Saldo Akhir -->
+            <div class="bg-gradient-to-br from-zinc-900 to-zinc-800/90 border border-zinc-700/80 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-24 h-24 bg-amber-500/10 rounded-bl-full -mr-4 -mt-4"></div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Saldo Kas Bersih</span>
+                    <div class="p-2 bg-amber-500/10 rounded-lg text-amber-500">
+                        <i data-lucide="wallet" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <h2 id="total-balance" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Rp 0</h2>
+                <p id="filter-label-balance" class="text-xs text-zinc-400 mt-1">Semua waktu</p>
+            </div>
+
+            <!-- Total Pemasukan -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Total Pemasukan</span>
+                    <div class="p-2 bg-emerald-500/10 rounded-lg text-emerald-400">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <h2 id="total-income" class="text-2xl sm:text-3xl font-bold text-emerald-400 tracking-tight">Rp 0</h2>
+                <p id="count-income" class="text-xs text-zinc-400 mt-1">0 transaksi masuk</p>
+            </div>
+
+            <!-- Total Pengeluaran -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Total Pengeluaran</span>
+                    <div class="p-2 bg-rose-500/10 rounded-lg text-rose-400">
+                        <i data-lucide="trending-down" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <h2 id="total-expense" class="text-2xl sm:text-3xl font-bold text-rose-400 tracking-tight">Rp 0</h2>
+                <p id="count-expense" class="text-xs text-zinc-400 mt-1">0 transaksi keluar</p>
+            </div>
+        </section>
+
+        <!-- Grid Layout: Form Input (Kiri) & Riwayat Transaksi (Kanan) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Kolom Input Transaksi (5 Kolom di Desktop) -->
+            <section class="lg:col-span-5 bg-zinc-900 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <h3 class="text-base font-semibold text-white mb-4 flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-amber-500"></i>
+                    Catat Transaksi Baru
+                </h3>
+
+                <form id="transaction-form" class="space-y-4">
+                    <!-- Pilihan Jenis Transaksi (Toggle Tab) -->
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-400 mb-2">Jenis Transaksi</label>
+                        <div class="grid grid-cols-2 gap-2 p-1 bg-zinc-950 rounded-xl border border-zinc-800">
+                            <button type="button" id="btn-type-income" onclick="setTransactionType('income')" class="py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all bg-emerald-600 text-white shadow-md">
+                                <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+                                Pemasukan
+                            </button>
+                            <button type="button" id="btn-type-expense" onclick="setTransactionType('expense')" class="py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all text-zinc-400 hover:text-white">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                Pengeluaran
+                            </button>
+                        </div>
+                        <input type="hidden" id="tx-type" value="income">
+                    </div>
+
+                    <!-- Mode Pemasukan: Tombol 1-Klik Otomatis Tersimpan + Cat Rambut Manual -->
+                    <div id="income-oneclick-section" class="space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <label class="block text-xs font-medium text-emerald-400 flex items-center gap-1.5">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                    Klik Layanan (Langsung Tercatat)
+                                </label>
+                            </div>
+                            <div id="quick-presets" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <!-- Diisi otomatis via JS untuk 1-klik pemasukan -->
+                            </div>
+                        </div>
+
+                        <!-- Form Khusus Cat Rambut (Manual karena harga bervariasi) -->
+                        <div class="bg-zinc-950/70 border border-zinc-800 rounded-xl p-4 space-y-3">
+                            <label class="block text-xs font-semibold text-amber-400 flex items-center gap-1.5">
+                                <i data-lucide="palette" class="w-4 h-4"></i>
+                                Cat Rambut (Input Manual)
+                            </label>
+                            
+                            <div>
+                                <label for="haircolor-amount" class="block text-xs font-medium text-zinc-400 mb-1">Harga Cat Rambut (Rp)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 font-semibold text-sm">Rp</span>
+                                    <input type="text" id="haircolor-amount" inputmode="numeric" placeholder="0"
+                                        class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl pl-10 pr-4 py-2.5 text-base font-bold text-white placeholder-zinc-600 outline-none transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="haircolor-note" class="block text-xs font-medium text-zinc-400 mb-1">Keterangan (Opsional)</label>
+                                <input type="text" id="haircolor-note" placeholder="Contoh: Cat Hitam, Highlight, Full Bleach..."
+                                    class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition">
+                            </div>
+
+                            <button type="button" onclick="submitHairColorIncome()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-emerald-600/20 transition active:scale-[0.98] flex items-center justify-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                                <span>Simpan Pemasukan Cat Rambut</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mode Pengeluaran: Input Ketik Manual -->
+                    <div id="expense-manual-section" class="hidden space-y-4">
+                        <!-- Input Nominal -->
+                        <div>
+                            <label for="tx-amount" class="block text-xs font-medium text-zinc-400 mb-1.5">Nominal Pengeluaran (Rp)</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 font-semibold text-sm">Rp</span>
+                                <input type="text" id="tx-amount" inputmode="numeric" placeholder="0"
+                                    class="w-full bg-zinc-950 border border-zinc-800 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 rounded-xl pl-10 pr-4 py-3 text-lg font-bold text-white placeholder-zinc-600 outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- Input Keterangan -->
+                        <div>
+                            <label for="tx-note" class="block text-xs font-medium text-zinc-400 mb-1.5">Keterangan Pengeluaran</label>
+                            <input type="text" id="tx-note" placeholder="Contoh: Beli silet, sabun cuci motor, token listrik..."
+                                class="w-full bg-zinc-950 border border-zinc-800 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition">
+                        </div>
+
+                        <!-- Tombol Simpan Pengeluaran -->
+                        <button type="submit" id="btn-submit" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-semibold py-3.5 px-4 rounded-xl shadow-lg shadow-rose-600/20 transition active:scale-[0.98] flex items-center justify-center gap-2 mt-2">
+                            <i data-lucide="check" class="w-5 h-5"></i>
+                            <span>Simpan Pengeluaran</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Kolom Daftar Riwayat Transaksi (7 Kolom di Desktop) -->
+            <section class="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col">
+                
+                <!-- Header Riwayat & Filter -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-zinc-800">
+                    <div>
+                        <h3 class="text-base font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="history" class="w-5 h-5 text-amber-500"></i>
+                            Riwayat Transaksi
+                        </h3>
+                    </div>
+
+                    <!-- Filter Waktu & Jenis -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="filter-period" onchange="renderTransactions()" class="bg-zinc-950 border border-zinc-800 text-zinc-300 text-xs rounded-xl px-3 py-2 outline-none focus:border-amber-500">
+                            <option value="today">Hari Ini</option>
+                            <option value="month">Bulan Ini</option>
+                            <option value="all" selected>Semua Waktu</option>
+                        </select>
+
+                        <select id="filter-type" onchange="renderTransactions()" class="bg-zinc-950 border border-zinc-800 text-zinc-300 text-xs rounded-xl px-3 py-2 outline-none focus:border-amber-500">
+                            <option value="all">Semua Jenis</option>
+                            <option value="income">Pemasukan Saja</option>
+                            <option value="expense">Pengeluaran Saja</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pencarian Keterangan -->
+                <div class="relative mb-4">
+                    <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" onkeyup="renderTransactions()" placeholder="Cari keterangan transaksi..." 
+                        class="w-full bg-zinc-950 border border-zinc-800 focus:border-amber-500 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-zinc-200 placeholder-zinc-600 outline-none transition">
+                </div>
+
+                <!-- List Container -->
+                <div id="transaction-list" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1 custom-scrollbar">
+                    <!-- Item transaksi akan dirender di sini -->
+                </div>
+
+                <!-- Footer Reset Data (Jika diperlukan) -->
+                <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500">
+                    <span id="showing-count">Menampilkan 0 data</span>
+                    <button onclick="openResetModal()" class="text-rose-400/80 hover:text-rose-400 transition flex items-center gap-1">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Reset Semua Data
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-zinc-800 border border-zinc-700 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+            <div id="toast-icon" class="text-emerald-400">
+                <i data-lucide="check-circle" class="w-5 h-5"></i>
+            </div>
+            <p id="toast-message" class="text-sm font-medium">Transaksi berhasil disimpan!</p>
+        </div>
+    </div>
+
+    <!-- Custom Modal Konfirmasi Hapus / Reset (Pengganti confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl transform scale-95 transition-all">
+            <div class="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mb-4">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h4 id="modal-title" class="text-lg font-bold text-white mb-1">Hapus Transaksi?</h4>
+            <p id="modal-desc" class="text-sm text-zinc-400 mb-6">Data yang dihapus tidak dapat dikembalikan lagi.</p>
+            <div class="flex items-center justify-end gap-3">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition">Batal</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Panduan Instalasi Aplikasi Android & iOS (Interactive Visual Guide) -->
+    <div id="i
